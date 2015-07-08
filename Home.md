@@ -27,36 +27,33 @@ There are no built-in words beginning with a lowercase letter.
 
 The entire program is run continuously.
 
-## Built-in words
+## Standard Forth words
 
-### TRUE
+* `TRUE` === `1` *TODO*
+* `FALSE` === `0` *TODO*
+* `+` `-` `*` `/`
+* `=` `>` `<` `NOT` `OR` `AND`
+* `:` `;` define a word *TODO*
+* `DROP` *TODO*
+* `DUP` *TODO*
+* `DDUP` : Forth `2DUP`
+* `OVER` *TODO*
+* `NIP` *TODO*
+* `TUCK` *TODO*
+* `SWAP` *TODO*
+* `ROT` *TODO*
+* `CONSTANT name` *TODO* : note only constant within this run.
 
-=== 1
+## Built-in musical words
 
-### FALSE
+* `DELAY name` *TODO* ( time -- value ) : return the value the `CONSTANT` `name` had the specified number of runs ago.
 
-=== 0
+* `T` : a value that increases constantly with time.
+* `Hz` : convert the value at the top of the stack to a frequency suitable for passing to an oscillator
+* `Sin` ( freq -- pcm ) : Sine wave oscillator
 
-### T
+    _example_
+        440 Hz Sin
 
-A value that increases constantly with time.
-
-### Hz
-
-Convert the top of the stack to a frequency suitable for passing to an oscillator
-
-### Sin
-
-Sine wave oscillator
-
-_example_
-    440 Hz Sin
-
-
-### Saw
-
-Sawtooth oscillator
-
-### Sq
-
-Square wave oscillator
+* `Saw` ( freq -- pcm ) : Sawtooth oscillator
+* `Sq` ( freq -- pcm ) : Square wave oscillator
