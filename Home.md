@@ -10,18 +10,21 @@ It's like Forth but even simpler.
 
 ## Principles
 
-### A word is a contiguous sequence of (unicode.IsDigit or .) or (unicode.IsLetter or _) or a single other non-whitespace rune.
+### Words
+
+A word is a contiguous sequence of (unicode.IsDigit or .) or (unicode.IsLetter or _) or a single other non-whitespace rune.
 
 Whitespace is only needed in order to separate adjacent sequences of digits or letters.
+
     2DUP --> [2] [DUP]
     2* --> [2] [*]
     t!=5 --> [t] [!] [=] [5]
 
-### There is only one data type, number (float64)
-
-### Words are case sensitive.
+Words are case sensitive.
 
 There are no built-in words beginning with a lowercase letter.
+
+### There is only one data type, number (float64)
 
 ### Code is run in an endless loop, with a new empty stack each time.
 
@@ -46,7 +49,8 @@ TODO
 * `TUCK` ( x y -- y x y )
 * `SWAP` ( x y -- y x )
 * `ROT` ( x y z -- y z x )
-* `CONSTANT name` *TODO* : note only constant within this run.
+* `CONSTANT name` *TODO* 
+* `VARIABLE name` *TODO* 
 
 ## Built-in musical words
 
