@@ -40,10 +40,11 @@ TODO
 * `FALSE` === `0`
 * `+` `-` `*` `/`
 * `=` `>` `<` `NOT` `OR` `AND`
-* `:` `;` define a word *TODO*
+* `:` `;` define a word
+* `IF` `THEN` `ELSE` : can't be nested, define words if you want to do this
 * `DROP` ( x -- )
 * `DUP` ( x -- x x )
-* `DDUP` ( x y -- x y x y ) : Forth `2DUP`
+* `DDUP` ( x y -- x y x y ) : standard Forth `2DUP`
 * `OVER` ( x y -- x y x )
 * `NIP` ( x y -- y )
 * `TUCK` ( x y -- y x y )
@@ -52,15 +53,28 @@ TODO
 * `CONSTANT name` *TODO* 
 * `VARIABLE name` *TODO* 
 
+## Built-in units
+
+* `HZ`
+* `S`
+* `BPM`
+
 ## Built-in musical words
 
 * `DELAY name` *TODO* ( time -- value ) : return the value the `CONSTANT` `name` had the specified number of runs ago.
 
-* `HZ` : convert the value at the top of the stack to a frequency suitable for passing to an oscillator
+* `T` : time since start, in internal units (use `S`, `BPM`, `HZ` to compare)
+
 * `SIN` ( freq -- pcm ) : Sine wave oscillator
 
-    _example_
-        440 Hz Sin
+    _example_ `440 HZ SIN`
 
 * `SAW` ( freq -- pcm ) : Sawtooth oscillator
+
 * `SQ` ( freq -- pcm ) : Square wave oscillator
+
+* `ON` ( schedule_t, duration, base_t -- 0 or age, 1 ) : Is the note of length `duration` scheduled for `schedule_t` currently in progress at time `base_t`, and if so, how old is it?
+
+    _example_ `1S 0.5S T ON IF 440HZ SIN THEN` plays an A for 0.5 sec, 1 sec after the start.
+
+
