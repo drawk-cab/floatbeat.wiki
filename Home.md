@@ -87,6 +87,11 @@ TODO
 
 * `SAW` ( freq -- pcm ) : Sawtooth oscillator
 
-* `SQ` ( freq -- pcm ) : Square wave oscillator
+* `PULSE` ( freq width -- pcm ) *TODO* : Pulse wave oscillator
+
+* `SQ` ( freq -- pcm ) === `0.5 PULSE` : Square wave oscillator
+
+* `TR` ( freq -- pcm ) *TODO* : Triangle wave oscillator
+
 
 
