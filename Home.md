@@ -63,7 +63,7 @@ TODO
 
 ## Extra words
 
-* `X`, ```, `NOOP` *TODO* : noop
+* `X`, backtick, `NOOP` *TODO* : noop
 
 * `AGO` *TODO* ( variable_name time -- value ) : return the value the named `VARIABLE` ended up with after the iteration the specified time ago.
 
