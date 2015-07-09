@@ -6,7 +6,7 @@ Supply a program in Diminished Forth on standard input.
 
 This is the tiny language floatbeat uses to define sounds, designed for fun and live coding of music.
 It's like Forth but even simpler. 
-(It may actually _be_ a Forth, depending on your definition of Forth.)
+(It may actually _be_ a Forth, depending on the definition of Forth, which seems to be unclear.)
 
 ## Principles
 
@@ -17,8 +17,8 @@ A word is a contiguous sequence of (unicode.IsDigit or .) or (unicode.IsLetter o
 Whitespace is only needed in order to separate adjacent sequences of digits or letters.
 
     2DUP --> [2] [DUP]
-    2* --> [2] [*]
-    t!=5 --> [t] [!] [=] [5]
+    2.4* --> [2.4] [*]
+    _t_!=5 --> [_t_] [!] [=] [5]
 
 Words are case sensitive.
 
@@ -50,8 +50,10 @@ TODO
 * `TUCK` ( x y -- y x y )
 * `SWAP` ( x y -- y x )
 * `ROT` ( x y z -- y z x )
-* `CONSTANT name` *TODO* 
-* `VARIABLE name` *TODO* 
+* `DMOD` ( number, modulus -- remainder, floor ) : standard Forth `/MOD`
+* `CONSTANT name` *TODO* : Evaluated on first run only, must not depend on `T`
+* `VARIABLE` *TODO*
+* `!` `@` *TODO*
 
 ## Built-in units
 
@@ -59,11 +61,25 @@ TODO
 * `S`
 * `BPM`
 
-## Built-in musical words
+## Extra words
 
-* `DELAY name` *TODO* ( time -- value ) : return the value the `CONSTANT` `name` had the specified number of runs ago.
+* `X`, ```, `NOOP` *TODO* : noop
+
+* `AGO` *TODO* ( variable_name time -- value ) : return the value the named `VARIABLE` ended up with after the iteration the specified time ago.
+
+* `LAST` *TODO* ( variable_name -- value ) : return the value the named `VARIABLE` ended up with in the previous iteration.
 
 * `T` : time since start, in internal units (use `S`, `BPM`, `HZ` to compare)
+
+* `ON` ( schedule_t, duration, base_t -- 0 or age, 1 ) : Is the note of length `duration` scheduled for `schedule_t` currently in progress at time `base_t`, and if so, how old is it?
+
+    _example_ `1S 0.5S T ON IF 440HZ SIN THEN` plays an A for 0.5 sec, 1 sec after the start.
+
+* `FROM`...`CHOOSE` *TODO*: treat TOS as a pointer and execute the word with that index between `FROM` and `CHOOSE` . So `2 FROM a b c d CHOOSE` would execute only `c` because `c` has index 2 in the set.
+
+    _example_ `T 1S 4 DMOD FROM play_c play_d play_e play_f CHOOSE` will execute `play_c` in the first second, `play_d` in the second, and so on. Because of the `DMOD`, the age of each note will be on TOS for the play routines.
+
+## Musical words
 
 * `SIN` ( freq -- pcm ) : Sine wave oscillator
 
@@ -72,9 +88,5 @@ TODO
 * `SAW` ( freq -- pcm ) : Sawtooth oscillator
 
 * `SQ` ( freq -- pcm ) : Square wave oscillator
-
-* `ON` ( schedule_t, duration, base_t -- 0 or age, 1 ) : Is the note of length `duration` scheduled for `schedule_t` currently in progress at time `base_t`, and if so, how old is it?
-
-    _example_ `1S 0.5S T ON IF 440HZ SIN THEN` plays an A for 0.5 sec, 1 sec after the start.
 
 
